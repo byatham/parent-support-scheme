@@ -1,0 +1,25 @@
+package com.telangana.scheme.kafka;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/kafka")
+public class KafkaOrderController {
+
+    private final OrderProducer producer;
+
+    public KafkaOrderController(OrderProducer producer) {
+        this.producer = producer;
+    }
+
+    @PostMapping
+    public ResponseEntity<String> publish(@RequestBody OrderEvent event) {
+        producer.sendOrderEvent(event);
+        return ResponseEntity.ok("Order event sent");
+    }
+}
+
